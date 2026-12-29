@@ -18,9 +18,9 @@
 
 ## 三封冬日来信
 
-我做 Between Us，是想在圣诞节和新年，认认真真给每个朋友写一张卡。
+我做 **Between Us**，是想在圣诞节和新年，认认真真给每个朋友写一张卡。
 
-写的时候，可以试着把收件人的名字遮住。读到哪一句，对方就会知道这封信是写给自己的？
+> 如果把收件人的名字遮住，**读到哪一句，朋友就会知道这张卡是写给自己的？**
 
 <p align="center">
   <img src="./docs/letters.webp" width="100%" alt="给小满，下一碗我请。给爸爸，老地方见。给小舟，明年想和你站在同一片烟花下面。">
@@ -147,6 +147,8 @@ npm run start
 
 ---
 
-[版式库](./app/styles.json) 保留了清秋 Ai 与冯小夏分享的原始提示词及贺卡改写。插画与湖边小屋系列为项目示例素材，样卡中的人名和故事仅用于演示。随附字体的许可见 [Cormorant Garamond](./public/fonts/display.txt)、[Caveat](./public/fonts/script.txt) 和 [Noto Serif SC](./public/fonts/noto.txt)。
+[版式库](./app/styles.json) 保留了清秋 Ai 与冯小夏分享的原始提示词及贺卡改写。插画与湖边小屋系列为项目示例素材，样卡中的人名和故事仅用于演示。
 
-<p align="center"><i>写给一个人，留住一件小事。</i></p>
+介绍页使用 [Playfair Display](./public/fonts/playfair.txt)、[Noto Serif 和 Noto Sans 简体中文字体](./public/fonts/noto.txt) 的本地子集。工作室另附 [Cormorant Garamond](./public/fonts/display.txt) 和 [Caveat](./public/fonts/script.txt)。
+
+<p align="center">写给一个人，留住一件小事。</p>

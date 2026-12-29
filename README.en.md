@@ -18,9 +18,9 @@
 
 ## Three winter letters
 
-I built Between Us because I wanted to take the time to write a Christmas or New Year card for each of my friends.
+I built **Between Us** because I wanted to take the time to write a Christmas or New Year card for each of my friends.
 
-Here’s a little test. Cover the name at the top of the card. How far would your friend have to read to know it was for them?
+> Cover the name at the top of the card. **Which line would tell your friend it was written for them?**
 
 <p align="center">
   <img src="./docs/letters.webp" width="100%" alt="Three letters for a friend, a father at the station and a partner counting down to the new year from far away.">
@@ -161,6 +161,8 @@ npm run start
 
 ---
 
-The [style collection](./app/styles.json) credits 清秋 Ai and 冯小夏 for their original prompts and includes adaptations for greeting cards. Illustrations and the cabin series are project samples. The names and story in the letter are fictional. Bundled font licenses are included for [Cormorant Garamond](./public/fonts/display.txt), [Caveat](./public/fonts/script.txt) and [Noto Serif SC](./public/fonts/noto.txt).
+The [style collection](./app/styles.json) credits 清秋 Ai and 冯小夏 for their original prompts and includes adaptations for greeting cards. Illustrations and the cabin series are project samples. The names and stories in the letters are fictional.
+
+The introduction uses local subsets of [Playfair Display](./public/fonts/playfair.txt) and [Noto Serif and Noto Sans for Simplified Chinese](./public/fonts/noto.txt). The studio also includes [Cormorant Garamond](./public/fonts/display.txt) and [Caveat](./public/fonts/script.txt).
 
 <p align="center"><i>One small memory, for one person.</i></p>

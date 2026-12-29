@@ -7,31 +7,40 @@
 <title>Between Us · 把回忆，写成一张贺卡</title>
 <link rel="icon" href="../favicon.svg">
 <style>
-@font-face{font-family:Book;src:url('../fonts/display.woff2') format('woff2');font-display:swap}
-@font-face{font-family:Hand;src:url('../fonts/script.woff2') format('woff2');font-display:swap}
-:root{--paper:#faf6ed;--ink:#193e33;--red:#a13428;--dim:#4d5c54;--edge:#d8d4c8;--serif:"Songti SC","Noto Serif CJK SC","STSong",SimSun,serif;--lift:0 20px 36px -15px #3c2a1960,0 4px 10px #4c402325}
+@font-face{font-family:Winter;src:url('../fonts/winter.woff') format('woff');font-display:swap}
+@font-face{font-family:Winter;src:url('../fonts/winter-italic.woff') format('woff');font-style:italic;font-display:swap}
+@font-face{font-family:WinterSong;src:url('../fonts/winter-song.woff') format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:WinterSans;src:url('../fonts/winter-sans.woff') format('woff');font-display:swap}
+:root{
+ --paper:#faf6ed;--ink:#193e33;--red:#a13428;--dim:#43584e;--edge:#d8d4c8;
+ --book:Winter,Georgia,"Times New Roman",serif;
+ --serif:WinterSong,"Songti SC","Noto Serif CJK SC","STSong",SimSun,serif;
+ --system:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+ --sans:WinterSans,var(--system);
+ --lift:0 20px 36px -15px #3c2a1960,0 4px 10px #4c402325
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.9 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.9 var(--sans);-webkit-text-size-adjust:100%;font-kerning:normal}
 body:before{content:"";background:url('../grain.svg');opacity:.1;pointer-events:none;position:fixed;inset:0;z-index:3}
 a{color:inherit;text-decoration:none}a:hover{color:var(--red)}button,summary{cursor:pointer}button{font:inherit;color:inherit;background:none;border:none;padding:0}
 :focus-visible{outline:3px solid #b44e21;outline-offset:5px}
-h1,h2,h3,p,figure{margin:0;font-weight:400}h2,h3{font-family:var(--serif);text-wrap:balance;line-height:1.45}
-h2{font-size:clamp(29px,3.05vw,45px);letter-spacing:.015em}h3{font-size:25px}
+h1,h2,h3,p,figure{margin:0;font-weight:400}h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.43;text-wrap:balance;line-break:strict}
+h2{font-size:clamp(25px,2.85vw,40px);letter-spacing:.035em}h3{font-size:25px}
 p{color:var(--dim);text-wrap:pretty}img{display:block;width:100%}
 .wrap{width:min(86%,1120px);margin:auto}
 header,footer,nav,.brand,.actions,.choice,.tools{display:flex;align-items:center}
 header,footer{justify-content:space-between}header{height:82px;border-bottom:1px solid var(--edge)}
-.brand{font:28px/1 Book,Georgia,serif;letter-spacing:-.04em;gap:10px}.brand img{width:32px}
+.brand{font:28px/1.2 var(--book);letter-spacing:-.022em;gap:11px;white-space:nowrap}.brand em{color:#f4d598;font-weight:400}.brand img{width:32px}
 nav{gap:clamp(20px,3vw,48px);font-size:14px}
 nav a:last-child{color:var(--red)}.hero,.gallery,.details{display:grid;align-items:center;gap:5%;grid-template-columns:1.1fr 1fr}
 .hero{padding:68px 0 64px;min-height:min(80vh,760px)}
-.kicker{font:600 11px/1.6 Arial,sans-serif;letter-spacing:.235em;color:var(--red);display:flex;align-items:center;gap:14px;margin:0 0 20px}
+.kicker{font:600 12px/1.55 Arial,sans-serif;letter-spacing:.16em;color:var(--red);display:flex;align-items:center;gap:14px;margin:0 0 20px}
 .kicker:before{content:"";height:1px;width:32px;background:currentColor}
 .red{color:var(--red)}
 .actions{margin-top:35px;gap:28px;flex-wrap:wrap}
 .primary{background:var(--ink);color:white;border-radius:100px;padding:12px 25px;font-size:15px;display:inline-flex;align-items:center;gap:14px;transition:background .16s}
 .primary:hover{background:#2d564b}.primary svg{width:20px;height:20px}.textlink{font-size:15px;border-bottom:1px solid;color:var(--red)}
-.signature{font:31px/1 Hand,cursive;color:var(--red);transform:rotate(-4deg);display:inline-block;margin:31px 0 0}
+.signature{font:italic 22px/1.4 var(--book);color:var(--red)}
 .stack{position:relative;display:grid;place-items:center;isolation:isolate;padding:10px 0}
 .envelope{position:absolute;width:68%;aspect-ratio:3/4;transform:rotate(10deg) translate(7%,-1%);background:linear-gradient(129deg,#8f241b,#b63b2c 60%,#98261d);box-shadow:var(--lift);border-radius:2px;z-index:-1;overflow:hidden}
 .envelope:before{content:"";position:absolute;bottom:34%;left:0;width:100%;height:100%;background:#b33b2b;transform:rotate(45deg);box-shadow:0 0 6px #5f0e0b88}
@@ -43,9 +52,9 @@ nav a:last-child{color:var(--red)}.hero,.gallery,.details{display:grid;align-ite
 .paper img:first-child{border:7px solid #fffdf7}.paper img:last-child{transform:rotateY(180deg)}
 .stamp{pointer-events:none;position:absolute;right:1%;top:-3%;width:25%;transform:rotate(14deg);color:#a0392c;overflow:visible;transition:opacity .3s}
 .flip.open+.stamp{opacity:0}
-.caption{margin:24px 0 0;text-align:center;font:22px Hand,cursive;color:#936456}
+.caption{margin:24px 0 0;text-align:center;font:italic 20px/1.5 var(--book);color:#794f40}
 .story{padding:76px 0 90px;border-top:1px solid var(--edge);display:grid;gap:45px;grid-template-columns:1fr 1fr;align-items:center}
-.quote{border-left:1px solid #c7987d;padding:0 0 0 9%}.quote p{color:var(--ink);font:clamp(21px,2.1vw,30px)/1.7 var(--serif)}
+.quote{border-left:1px solid #c7987d;padding:0 0 0 9%}.quote p{color:var(--ink);font:700 clamp(21px,2vw,27px)/1.75 var(--serif);letter-spacing:.03em;text-wrap:balance}
 .quote small{display:block;font-size:13px;color:var(--red);margin-top:18px}
 .band{background:#e8ece3;border-block:1px solid #d9dfd2}
 .gallery{grid-template-columns:1fr 1.22fr;gap:8%;padding:92px 0 98px}
@@ -70,12 +79,12 @@ nav a:last-child{color:var(--red)}.hero,.gallery,.details{display:grid;align-ite
 .details{align-items:start;padding:100px 0;grid-template-columns:.92fr 1.25fr;gap:10%}
 .details h2{margin-bottom:16px}.details p{font-size:15px}.details details{border-top:1px solid var(--edge);padding:18px 0}
 .details details:last-child{border-bottom:1px solid var(--edge)}
-summary{list-style:none;display:flex;align-items:center;gap:16px;font:21px/1.6 var(--serif)}
-summary::-webkit-details-marker{display:none}summary span{font:20px Book,serif;color:var(--red)}
+summary{list-style:none;display:flex;align-items:center;gap:16px;font:700 20px/1.65 var(--serif);letter-spacing:.025em}
+summary::-webkit-details-marker{display:none}summary span{font:italic 21px/1.5 var(--book);min-width:1.3em;color:var(--red)}
 summary:after{content:"+";color:var(--red);margin-left:auto}details[open] summary:after{content:"−"}
 details p{padding:12px 10px 0 38px}
 footer{border-top:1px solid var(--edge);padding:30px 0 44px;font-size:14px}
-footer .signature{margin:0;font-size:25px}footer small{color:var(--dim);letter-spacing:.06em}
+footer small{color:var(--dim);letter-spacing:.06em}
 @media(max-width:900px){
  .wrap{width:89%}.hero{min-height:0}.gallery{gap:5%;grid-template-columns:.78fr 1fr}.flip,.envelope{width:76%}.stamp{right:-6%}
  .actions{gap:18px}.story{gap:25px}.details{gap:5%}.intro{font-size:15px}.primary{padding:11px 20px}
@@ -88,7 +97,7 @@ footer .signature{margin:0;font-size:25px}footer small{color:var(--dim);letter-s
  .flip.open{transform:scale(1.1)}.quote{padding:0 0 0 6%}.gallery{gap:9px}.gallery figure{min-height:min(92vw,485px);order:2;padding:15px 0 0}
  .proof{width:65%;transform:rotate(-1.5deg)}.tiles{gap:14px}.tiles button{font-size:13px}
  .tools{margin-top:15px}.gallery p{margin:12px 0 20px}#desc{margin:10px 0;min-height:0}
- .details h2{margin-bottom:8px}.details details{padding:15px 0}summary{font-size:19px}.caption{font-size:19px}
+ .details h2{margin-bottom:8px}.details details{padding:15px 0}summary{font-size:clamp(16px,4.5vw,19px);gap:10px}.caption{font-size:18px}.signature{font-size:19px}
  footer small{display:none}footer{padding-bottom:32px}
 }
 @media(max-width:420px){nav a:nth-child(3){display:none}.tiles{gap:10px}.actions{gap:16px}.primary{padding:10px 17px}.choice{gap:20px}}
@@ -102,8 +111,8 @@ footer .signature{margin:0;font-size:25px}footer small{color:var(--dim);letter-s
 .pine .kicker{margin-bottom:26px;gap:8px}
 .pine .kicker:before{background:#f3ce90;margin-right:6px}
 .pine .hero{min-height:0;padding:70px 0 57px}
-.pine h1{font:500 clamp(42px,4.7vw,68px)/1.35 var(--serif);letter-spacing:.03em;text-wrap:balance}
-.pine .intro{color:#eeeee0;max-width:26em;line-height:1.96;margin-top:21px;font-size:16px}
+.pine h1{font-size:clamp(38px,4.7vw,64px);line-height:1.35;letter-spacing:.035em}
+.pine .intro{color:#f2f1e6;max-width:25em;line-height:1.95;margin-top:22px;font-size:17px;letter-spacing:.025em}
 .pine .primary{color:#153b31;background:#fff3d7}
 .pine .primary:hover{background:#f5dbab}
 .pine .caption{color:#f0ce93}
@@ -130,7 +139,7 @@ footer .signature{margin:0;font-size:25px}footer small{color:var(--dim);letter-s
 .desk{margin-top:34px;grid-template-columns:minmax(250px, .85fr) 1.5fr;gap:8%;align-items:center}
 .editor label{display:block;color:#334e42;font-size:14px;margin:15px 0 5px}
 .editor>label:first-child{margin-top:0}
-.editor input,.editor select,.editor textarea{display:block;width:100%;min-width:0;background:#fffcf5;border:1px solid #ccc8ba;padding:9px 13px;font-family:inherit;font-size:16px;border-radius:7px;line-height:1.6;color:var(--ink)}
+.editor input,.editor select,.editor textarea{display:block;width:100%;min-width:0;background:#fffcf5;border:1px solid #ccc8ba;padding:9px 13px;font-family:var(--system);font-size:16px;border-radius:7px;line-height:1.6;color:var(--ink)}
 .editor textarea{resize:vertical;min-height:103px}.pair>div{min-width:0}
 .editor span{float:right;font:12px/2 sans-serif;color:var(--dim)}
 .editor .primary{margin-top:20px}
@@ -146,9 +155,9 @@ footer .signature{margin:0;font-size:25px}footer small{color:var(--dim);letter-s
 @media(max-width:740px){
  .pine .hero{padding:37px 0 22px;gap:0;display:flex;flex-direction:column;align-items:stretch}
  .opening{display:contents}
- .pine .kicker{margin-bottom:13px;font-size:10px}
- .pine h1{font-size:clamp(32px,8.7vw,43px)}
- .pine .intro{font-size:14px;max-width:none;line-height:1.8;margin-top:10px}
+ .pine .kicker{margin-bottom:14px;font-size:11px}
+ .pine h1{font-size:clamp(33px,9.3vw,46px)}
+ .pine .intro{font-size:15px;max-width:none;line-height:1.85;margin-top:13px}
  .pine figure{margin:23px 0 8px}
  .pine .stack{width:min(66vw,302px);min-height:min(71vw,320px)}
  .pine .flip{width:75%}.pine .flip.open{transform:scale(1.17)}
@@ -162,7 +171,7 @@ footer .signature{margin:0;font-size:25px}footer small{color:var(--dim);letter-s
  .editor .primary{width:100%;justify-content:center}
 }
 @media(max-width:420px){.pine nav a:nth-child(3){display:inline}.pine nav{gap:13px}.pine nav a:nth-child(4){display:none}}
-@media(max-width:355px){.pine .actions{gap:13px}.pine .primary{font-size:13px;padding:10px 13px}.letters button{font-size:13px}.letters img{width:27px}}
+@media(max-width:355px){.brand{font-size:20px}.brand img{width:24px}.pine nav{font-size:12px;gap:10px}.pine .actions{gap:13px}.pine .primary{font-size:13px;padding:10px 13px}.letters button{font-size:13px}.letters img{width:27px}}
 @media(max-height:725px) and (min-width:941px){
  .pine .hero{padding:45px 0 38px}.pine .stack{width:86%;margin:auto;min-height:0}
 }
@@ -173,7 +182,7 @@ footer .signature{margin:0;font-size:25px}footer small{color:var(--dim);letter-s
 <body id="top">
 <div class="pine">
 <header class="wrap">
-  <a class="brand" href="#top"><img src="../favicon.svg" alt="">Between Us</a>
+  <a class="brand" href="#top"><img src="../favicon.svg" alt=""><span>Between <em>Us</em></span></a>
   <nav aria-label="项目导航"><a href="#letter">缘起</a><a href="#gallery">画风册</a><a href="#try">试写一张</a><a id="launch" href="/" hidden>打开工作室 ↗</a></nav>
 </header>
 </div>
@@ -394,7 +403,7 @@ art.forEach((a,i)=>{
   option.textContent='小屋 · '+a[1]
   $('options').append(option)
 })
-const fonts='"Songti SC","Noto Serif CJK SC","SimSun",serif'
+const fonts='Winter,"Songti SC","Noto Serif CJK SC","STSong","PingFang SC","Microsoft YaHei",serif'
 let imageSerial=0, pics=null, ready=false
 function stampImage(pic,x,y,w,h) {
   const scale=Math.max(w/pic.naturalWidth,h/pic.naturalHeight)
@@ -432,9 +441,11 @@ function preview() {
   const split=pics.length===2,w=780,h=split?1040:1092,y=(1200-h)/2
   pics.forEach((pic,i)=>stampImage(pic,58,y+(split?520*i:0),w,h/pics.length))
   g.fillStyle='#d5bb92'; g.fillRect(891,95,2,1010)
-  g.fillStyle='#aa392c';g.textAlign='left';g.font='40px Book, Georgia, serif'
-  g.fillText('Between Us',958,145)
-  g.textAlign='right';g.font='42px Hand, cursive';g.fillText('for you',1709,145)
+  g.fillStyle='#aa392c';g.textAlign='left';g.font='43px Winter, Georgia, serif'
+  g.fillText('Between',958,145)
+  const usX=958+g.measureText('Between ').width
+  g.font='italic 43px Winter, Georgia, serif';g.fillText('Us',usX,145)
+  g.textAlign='right';g.font='italic 38px Winter, Georgia, serif';g.fillText('for you',1709,145)
   g.fillRect(960,193,747,1.5)
   g.textAlign='left';g.font='48px '+fonts;g.fillStyle='#173e35'
   g.fillText(recipient.value.trim()||'致你',958,318,746)
