@@ -1,0 +1,30 @@
+{
+  "name": "between-us",
+  "version": "0.3.0",
+  "description": "A personal greeting card studio with a Chinese interface, photo treatments, and local print exports.",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "intro": "node scripts/package-intro.mjs",
+    "test": "node --import tsx --test tests/cards.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lucide-react": "1.31.0",
+    "next": "16.3.4",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "tsx": "4.22.1",
+    "typescript": "5.9.3"
+  }
+}

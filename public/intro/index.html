@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103e35">
+<title>Between Us · 把回忆，写成一张贺卡</title>
+<link rel="icon" href="../favicon.svg">
+<style>
+@font-face{font-family:Book;src:url('../fonts/display.woff2') format('woff2');font-display:swap}
+@font-face{font-family:Hand;src:url('../fonts/script.woff2') format('woff2');font-display:swap}
+:root{--paper:#faf6ed;--ink:#193e33;--red:#a13428;--dim:#4d5c54;--edge:#d8d4c8;--serif:"Songti SC","Noto Serif CJK SC","STSong",SimSun,serif;--lift:0 20px 36px -15px #3c2a1960,0 4px 10px #4c402325}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.9 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+body:before{content:"";background:url('../grain.svg');opacity:.1;pointer-events:none;position:fixed;inset:0;z-index:3}
+a{color:inherit;text-decoration:none}a:hover{color:var(--red)}button,summary{cursor:pointer}button{font:inherit;color:inherit;background:none;border:none;padding:0}
+:focus-visible{outline:3px solid #b44e21;outline-offset:5px}
+h1,h2,h3,p,figure{margin:0;font-weight:400}h2,h3{font-family:var(--serif);text-wrap:balance;line-height:1.45}
+h2{font-size:clamp(29px,3.05vw,45px);letter-spacing:.015em}h3{font-size:25px}
+p{color:var(--dim);text-wrap:pretty}img{display:block;width:100%}
+.wrap{width:min(86%,1120px);margin:auto}
+header,footer,nav,.brand,.actions,.choice,.tools{display:flex;align-items:center}
+header,footer{justify-content:space-between}header{height:82px;border-bottom:1px solid var(--edge)}
+.brand{font:28px/1 Book,Georgia,serif;letter-spacing:-.04em;gap:10px}.brand img{width:32px}
+nav{gap:clamp(20px,3vw,48px);font-size:14px}
+nav a:last-child{color:var(--red)}.hero,.gallery,.details{display:grid;align-items:center;gap:5%;grid-template-columns:1.1fr 1fr}
+.hero{padding:68px 0 64px;min-height:min(80vh,760px)}
+.kicker{font:600 11px/1.6 Arial,sans-serif;letter-spacing:.235em;color:var(--red);display:flex;align-items:center;gap:14px;margin:0 0 20px}
+.kicker:before{content:"";height:1px;width:32px;background:currentColor}
+.red{color:var(--red)}
+.actions{margin-top:35px;gap:28px;flex-wrap:wrap}
+.primary{background:var(--ink);color:white;border-radius:100px;padding:12px 25px;font-size:15px;display:inline-flex;align-items:center;gap:14px;transition:background .16s}
+.primary:hover{background:#2d564b}.primary svg{width:20px;height:20px}.textlink{font-size:15px;border-bottom:1px solid;color:var(--red)}
+.signature{font:31px/1 Hand,cursive;color:var(--red);transform:rotate(-4deg);display:inline-block;margin:31px 0 0}
+.stack{position:relative;display:grid;place-items:center;isolation:isolate;padding:10px 0}
+.envelope{position:absolute;width:68%;aspect-ratio:3/4;transform:rotate(10deg) translate(7%,-1%);background:linear-gradient(129deg,#8f241b,#b63b2c 60%,#98261d);box-shadow:var(--lift);border-radius:2px;z-index:-1;overflow:hidden}
+.envelope:before{content:"";position:absolute;bottom:34%;left:0;width:100%;height:100%;background:#b33b2b;transform:rotate(45deg);box-shadow:0 0 6px #5f0e0b88}
+.flip{width:69%;position:relative;aspect-ratio:5/7;perspective:1300px;transform:rotate(-5deg);transition:transform .4s}
+.flip:hover{transform:rotate(-3deg) translateY(-4px)}.flip.open{transform:rotate(0deg)}
+.paper{position:absolute;inset:0;display:block;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.21,.62,.3,1)}
+.open .paper{transform:rotateY(180deg)}
+.paper img{position:absolute;inset:0;height:100%;object-fit:fill;backface-visibility:hidden;background:#fffaf0;box-shadow:var(--lift)}
+.paper img:first-child{border:7px solid #fffdf7}.paper img:last-child{transform:rotateY(180deg)}
+.stamp{pointer-events:none;position:absolute;right:1%;top:-3%;width:25%;transform:rotate(14deg);color:#a0392c;overflow:visible;transition:opacity .3s}
+.flip.open+.stamp{opacity:0}
+.caption{margin:24px 0 0;text-align:center;font:22px Hand,cursive;color:#936456}
+.story{padding:76px 0 90px;border-top:1px solid var(--edge);display:grid;gap:45px;grid-template-columns:1fr 1fr;align-items:center}
+.quote{border-left:1px solid #c7987d;padding:0 0 0 9%}.quote p{color:var(--ink);font:clamp(21px,2.1vw,30px)/1.7 var(--serif)}
+.quote small{display:block;font-size:13px;color:var(--red);margin-top:18px}
+.band{background:#e8ece3;border-block:1px solid #d9dfd2}
+.gallery{grid-template-columns:1fr 1.22fr;gap:8%;padding:92px 0 98px}
+.gallery p{font-size:15px;margin:14px 0 25px}
+.choice{gap:25px;border-bottom:1px solid #bbc5b6;margin-bottom:20px}
+.choice button{padding:3px 0 9px;font-size:15px;color:#4c6457;border-bottom:2px solid transparent;margin-bottom:-1px}
+.choice button[aria-pressed=true]{border-color:var(--red);color:var(--red);font-weight:600}
+.choice small{margin-left:auto}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,1.2vw,16px)}
+.tiles button{font-size:14px;align-self:start}
+.mini,.proof{box-shadow:0 3px 7px #322a1922;display:flex;flex-direction:column}
+.mini{margin:0 0 9px;outline:2px solid transparent;outline-offset:3px}
+.mini img,.proof img{height:100%;object-fit:cover;min-height:0}
+.mini,.proof{aspect-ratio:5/7}.dual{aspect-ratio:3/4}.dual img{height:50%}
+.tiles [aria-pressed=true] .mini{outline-color:var(--red)}
+.tiles button:hover,.tiles [aria-pressed=true]{color:var(--red)}
+.tools{justify-content:space-between;margin:22px 0 0;gap:12px;font-size:14px}
+.tools button{color:var(--red);text-decoration:underline;text-underline-offset:5px}
+.gallery figure{display:grid;place-items:center;min-height:min(40vw,476px);align-content:center}.proof.landscape{aspect-ratio:3/2;width:90%;max-width:440px}
+.proof{border:7px solid #fffcf4;width:72%;max-width:311px;box-shadow:var(--lift);transform:rotate(-3deg);box-sizing:content-box;background:#fffdf8}
+#desc{display:block;margin-top:12px;min-height:3.7em;font-size:14px}
+.details{align-items:start;padding:100px 0;grid-template-columns:.92fr 1.25fr;gap:10%}
+.details h2{margin-bottom:16px}.details p{font-size:15px}.details details{border-top:1px solid var(--edge);padding:18px 0}
+.details details:last-child{border-bottom:1px solid var(--edge)}
+summary{list-style:none;display:flex;align-items:center;gap:16px;font:21px/1.6 var(--serif)}
+summary::-webkit-details-marker{display:none}summary span{font:20px Book,serif;color:var(--red)}
+summary:after{content:"+";color:var(--red);margin-left:auto}details[open] summary:after{content:"−"}
+details p{padding:12px 10px 0 38px}
+footer{border-top:1px solid var(--edge);padding:30px 0 44px;font-size:14px}
+footer .signature{margin:0;font-size:25px}footer small{color:var(--dim);letter-spacing:.06em}
+@media(max-width:900px){
+ .wrap{width:89%}.hero{min-height:0}.gallery{gap:5%;grid-template-columns:.78fr 1fr}.flip,.envelope{width:76%}.stamp{right:-6%}
+ .actions{gap:18px}.story{gap:25px}.details{gap:5%}.intro{font-size:15px}.primary{padding:11px 20px}
+}
+@media(max-width:740px){
+ .wrap{max-width:520px}header{height:67px}.brand{font-size:23px;gap:6px}.brand img{width:27px}
+ nav{gap:18px;font-size:13px}nav a:first-child{display:none}
+ .hero,.story,.gallery,.details{grid-template-columns:1fr;gap:32px;padding:54px 0}
+  .stack{width:min(94%,395px);margin:auto}.flip,.envelope{width:73%}.stamp{right:-1%}
+ .flip.open{transform:scale(1.1)}.quote{padding:0 0 0 6%}.gallery{gap:9px}.gallery figure{min-height:min(92vw,485px);order:2;padding:15px 0 0}
+ .proof{width:65%;transform:rotate(-1.5deg)}.tiles{gap:14px}.tiles button{font-size:13px}
+ .tools{margin-top:15px}.gallery p{margin:12px 0 20px}#desc{margin:10px 0;min-height:0}
+ .details h2{margin-bottom:8px}.details details{padding:15px 0}summary{font-size:19px}.caption{font-size:19px}
+ footer small{display:none}footer{padding-bottom:32px}
+}
+@media(max-width:420px){nav a:nth-child(3){display:none}.tiles{gap:10px}.actions{gap:16px}.primary{padding:10px 17px}.choice{gap:20px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.pine{background:#103e35;color:#fff5da}
+.pine header{border-color:#f2ddae38}
+.pine nav,.pine .textlink{color:#fbf5e3}
+.pine nav a:hover,.pine .kicker,.pine nav a:last-child,.pine .textlink:hover{color:#f3ce90}
+.pine .brand:hover{color:#f3ce90}
+.pine .kicker{margin-bottom:26px;gap:8px}
+.pine .kicker:before{background:#f3ce90;margin-right:6px}
+.pine .hero{min-height:0;padding:70px 0 57px}
+.pine h1{font:500 clamp(42px,4.7vw,68px)/1.35 var(--serif);letter-spacing:.03em;text-wrap:balance}
+.pine .intro{color:#eeeee0;max-width:26em;line-height:1.96;margin-top:21px;font-size:16px}
+.pine .primary{color:#153b31;background:#fff3d7}
+.pine .primary:hover{background:#f5dbab}
+.pine .caption{color:#f0ce93}
+.pine figure{position:relative}
+.pine figure:after,.pine figure:before{position:absolute;content:"✦";font:27px Georgia,serif;right:4%;bottom:16%;color:#ebc689;pointer-events:none}
+.pine figure:before{left:1%;top:12%;font-size:20px;right:auto;bottom:auto}
+.pine .stamp{right:2%;top:auto;bottom:4%;filter:drop-shadow(0 4px 4px #2c18092b)}
+.pine .train{aspect-ratio:3/4}
+.pine .stack{min-height:min(43vw,554px)}
+.pine .envelope{box-shadow:0 26px 40px -18px #010f0bbb}
+.pine .paper img{box-shadow:0 16px 34px -10px #03120d91}
+.pine .paper img:first-child{object-fit:cover}
+.pine .letters{border-top:1px solid #fff5da43;display:flex;gap:clamp(12px,2.4vw,35px);margin-top:42px;padding-top:23px}
+.letters button{color:#e0e5d9;display:flex;align-items:center;gap:10px;font-size:15px;text-align:left;line-height:1.55}
+.letters img{width:42px;aspect-ratio:3/4;object-fit:cover;border:2px solid #fff5da;box-shadow:0 3px 8px #03160f38;opacity:.65}
+.letters small{display:block;font-size:12px;color:#c3d1c2}
+.letters button[aria-pressed=true],.letters button:hover{color:#fcd69a}
+.letters button[aria-pressed=true] img,.letters button:hover img{opacity:1}
+.letters button[aria-pressed=true] img{outline:1px solid #fcd69a;outline-offset:3px}
+.pine :focus-visible{outline-color:#fcd69a}
+.write{padding:86px 0 80px;border-bottom:1px solid var(--edge)}
+.write>p{margin-top:10px;font-size:15px}
+.desk,.pair{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.desk{margin-top:34px;grid-template-columns:minmax(250px, .85fr) 1.5fr;gap:8%;align-items:center}
+.editor label{display:block;color:#334e42;font-size:14px;margin:15px 0 5px}
+.editor>label:first-child{margin-top:0}
+.editor input,.editor select,.editor textarea{display:block;width:100%;min-width:0;background:#fffcf5;border:1px solid #ccc8ba;padding:9px 13px;font-family:inherit;font-size:16px;border-radius:7px;line-height:1.6;color:var(--ink)}
+.editor textarea{resize:vertical;min-height:103px}.pair>div{min-width:0}
+.editor span{float:right;font:12px/2 sans-serif;color:var(--dim)}
+.editor .primary{margin-top:20px}
+.editor .primary:disabled{background:#64786d;cursor:default}
+.editor p{margin-top:12px;font-size:13px;line-height:1.5}
+.stationery{padding:18px 0 8px}
+#preview{width:100%;height:auto;display:block;box-shadow:var(--lift);transform:rotate(1.5deg)}
+@media(min-width:741px) and (max-width:940px){
+ .pine .actions{gap:14px;margin-top:21px}.pine .textlink{font-size:13px}.letters img{width:33px}
+ .pine .letters{gap:21px;margin-top:27px}.pine .intro{font-size:15px}.letters button{font-size:14px}
+ .desk{gap:6%;grid-template-columns:1fr 1.25fr}
+}
+@media(max-width:740px){
+ .pine .hero{padding:37px 0 22px;gap:0;display:flex;flex-direction:column;align-items:stretch}
+ .opening{display:contents}
+ .pine .kicker{margin-bottom:13px;font-size:10px}
+ .pine h1{font-size:clamp(32px,8.7vw,43px)}
+ .pine .intro{font-size:14px;max-width:none;line-height:1.8;margin-top:10px}
+ .pine figure{margin:23px 0 8px}
+ .pine .stack{width:min(66vw,302px);min-height:min(71vw,320px)}
+ .pine .flip{width:75%}.pine .flip.open{transform:scale(1.17)}
+ .pine .stamp{right:-2%;width:27%}.pine .caption{display:none}
+ .pine .actions{order:1;justify-content:center;gap:22px;margin:21px 0 0}
+ .pine .primary{font-size:14px;gap:9px;padding:10px 16px}.pine .textlink{font-size:13px}
+ .pine .letters{order:2;justify-content:space-between;margin-top:24px;padding:18px 6px 0;gap:10px}
+ .letters button{font-size:14px;gap:9px}.letters img{width:30px}
+ .write{padding:52px 0 39px}.desk{grid-template-columns:1fr;gap:12px;margin-top:10px}
+ .stationery{order:-1}.stationery .caption{display:none}
+ .editor .primary{width:100%;justify-content:center}
+}
+@media(max-width:420px){.pine nav a:nth-child(3){display:inline}.pine nav{gap:13px}.pine nav a:nth-child(4){display:none}}
+@media(max-width:355px){.pine .actions{gap:13px}.pine .primary{font-size:13px;padding:10px 13px}.letters button{font-size:13px}.letters img{width:27px}}
+@media(max-height:725px) and (min-width:941px){
+ .pine .hero{padding:45px 0 38px}.pine .stack{width:86%;margin:auto;min-height:0}
+}
+[hidden]{display:none!important}
+
+</style>
+</head>
+<body id="top">
+<div class="pine">
+<header class="wrap">
+  <a class="brand" href="#top"><img src="../favicon.svg" alt="">Between Us</a>
+  <nav aria-label="项目导航"><a href="#letter">缘起</a><a href="#gallery">画风册</a><a href="#try">试写一张</a><a id="launch" href="/" hidden>打开工作室 ↗</a></nav>
+</header>
+</div>
+<main>
+<div class="pine">
+<section class="hero wrap" aria-label="三封冬日来信">
+  <div class="opening">
+    <div class="kicker">WINTER LETTERS &nbsp; / &nbsp; <span id="num">01 &nbsp; OF &nbsp; 03</span></div>
+    <h1 id="title">下楼，馄饨。</h1>
+    <p class="intro" id="lead">每到期末，小满只要发来这四个字，两个人就知道去哪儿了。毕业后的这个新年，阿宁想换自己先开口。</p>
+    <div class="actions">
+      <button class="primary" id="turn" aria-controls="card" aria-pressed="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-7 10 7v12H2Z"/><path d="m2 9 10 7 10-7M2 21l7-7m13 7-7-7"/></svg>
+        <span>拆开这张卡</span>
+      </button>
+      <a class="textlink" href="#try" id="reply">用这个封面写一张 ↘</a>
+    </div>
+    <div class="letters" role="group" aria-label="换一封来信">
+      <button aria-pressed="true"><img src="../art/11.webp" alt=""><span>给小满<small>朋友</small></span></button>
+      <button aria-pressed="false"><img src="../art/6.webp" alt=""><span>给爸爸<small>家人</small></span></button>
+      <button aria-pressed="false"><img src="../art/12.webp" alt=""><span>给小舟<small>恋人</small></span></button>
+    </div>
+  </div>
+  <figure>
+    <div class="stack">
+      <div class="envelope"></div>
+      <button class="flip" id="card" aria-label="读给小满的信" aria-pressed="false">
+        <span class="paper"><img id="face" src="front.webp" alt="下楼，馄饨"><img id="note" src="inside.webp" alt="阿宁给小满的贺卡内页"></span>
+      </button>
+      <svg class="stamp" viewBox="0 0 100 100" fill="none" stroke="currentColor" aria-hidden="true">
+        <circle cx="50" cy="50" r="46" fill="#fff4da" stroke-width="1.5"/><circle cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="30" stroke-dasharray="1,2"/>
+        <path id="ring" d="M 14 50 a 36 36 0 1 1 72 0 a 36 36 0 1 1 -72 0" stroke="none"/>
+        <text font-family="Arial" font-size="8.2" letter-spacing="2.35" fill="currentColor" stroke="none"><textPath href="#ring" startOffset="2%">BETWEEN US · WINTER POST · </textPath></text>
+        <path d="M50 28v44m-19-11 38-22m-38 0 38 22M43 33l7 6 7-6m-14 34 7-6 7 6M32 47l8-2-2-8m24 26-2-8 8-2M32 53l8 2-2 8m24-26-2 8 8 2" stroke-width="1.6"/>
+      </svg>
+    </div>
+    <figcaption id="side" aria-live="polite" class="caption">A winter invitation</figcaption>
+  </figure>
+</section>
+</div>
+<section class="story wrap" id="letter">
+  <div>
+    <div class="kicker">01 &nbsp; A NOTE FROM JOYCE</div>
+    <h2>我想给每个朋友，<br>单独写一张卡。</h2>
+    <p style="margin-top:15px">写圣诞卡和新年卡时，我想多花一点时间，想想我们一起做过的小事。一句口头禅、车站里那个熟悉的身影，都可以成为一封信的开头。</p>
+  </div>
+  <div class="quote"><p>如果把收件人的名字遮住，读到哪一句，朋友就会知道这张卡是写给自己的？</p><small>Joyce Dong &nbsp; / &nbsp; 制作这间贺卡工作室的初衷</small></div>
+</section>
+<div class="band">
+<section class="gallery wrap" id="gallery">
+  <figure>
+    <div class="proof" id="proof"><img src="../proofs/3.webp" alt="湖边小屋的水彩样张"></div>
+    <figcaption class="caption" id="proofName" aria-live="polite">03 &nbsp; / &nbsp; Watercolor</figcaption>
+  </figure>
+  <div>
+    <div class="kicker">02 &nbsp; THE ARTWORK</div>
+    <h2>一间小屋，十种画法。</h2>
+    <p>选一张样稿看看。单幅把整张照片画进卡里，双联把原照留在上面，再在下面画一次。</p>
+    <div class="choice" role="group" aria-label="选择构图">
+      <button aria-pressed="true" data-group="0">单幅插画</button>
+      <button aria-pressed="false" data-group="1">上下双联</button>
+      <small id="ratio">5 ∶ 7</small>
+    </div>
+    <div class="tiles" id="tiles" role="group" aria-label="画风样张"></div>
+    <div class="tools"><strong id="name">诗意水彩明信片</strong><button id="original" aria-pressed="false">对照原照</button></div>
+    <p id="desc">用浅色湿笔把天空晕进纸纹，留下清晰的屋顶和水边的倒影。</p>
+    <a id="pick" href="#try" class="textlink">用水彩写一张 ↘</a>
+  </div>
+</section>
+</div>
+<section class="wrap write" id="try">
+  <div class="kicker">03 &nbsp; YOUR TURN</div>
+  <h2>轮到你了。</h2>
+  <p>选一幅画，写一句只有你们才懂的话。这里的试写只留在当前页面。</p>
+  <div class="desk">
+    <div class="editor">
+      <label for="design">封面</label>
+      <select id="design">
+        <option value="0">下楼，馄饨</option>
+        <option value="1">开往冬天的列车</option>
+        <option value="2">一起看烟火</option>
+        <optgroup id="options" label="湖畔小屋"></optgroup>
+      </select>
+      <div class="pair">
+        <div><label for="to">写给</label><input id="to" maxlength="10" placeholder="朋友的名字" autocomplete="off"></div>
+        <div><label for="by">署名</label><input id="by" maxlength="10" placeholder="你的名字" autocomplete="off"></div>
+      </div>
+      <label for="line">想和对方说的话 <span id="count">0 / 72</span></label>
+      <textarea id="line" maxlength="72" rows="3" placeholder="下一场雪，一起下楼吃碗馄饨吧。"></textarea>
+      <button class="primary" id="download" disabled>下载我的明信片 ↓</button>
+      <p id="message" role="status" aria-live="polite">写下祝福后，即可保存为 PNG 图片。</p>
+    </div>
+    <div class="stationery">
+      <canvas id="preview" width="1800" height="1200" aria-label="明信片预览"></canvas>
+      <div class="caption">From my desk to yours</div>
+    </div>
+  </div>
+</section>
+<section class="wrap details" id="studio">
+  <div>
+    <div class="kicker">04 &nbsp; IN THE STUDIO</div>
+    <h2>从一句话，到一张卡。</h2>
+    <p>贺卡工作室在浏览器里运行。可以自己写，也可以从三种本机写法里挑一句，再慢慢改。整个过程无需 API 密钥。</p>
+  </div>
+  <div>
+    <details open><summary><span>01</span> 哪些回忆可以写进信里？</summary><p>逐条选出你愿意写给对方的细节。只作背景的原文不会进入起草提示词。喜欢的句子可以锁住。定稿前再亲自核对名字、日期和原话。</p></details>
+    <details><summary><span>02</span> 换成我的照片会怎样？</summary><p>可以保留原照、裁剪或用本机滤镜。上面的画风册是预先画好的样张。想重新画你的照片，可以把参考图和提示词交给自选的外部工具，再把画稿导回来。外部服务可能收费。</p></details>
+    <details><summary><span>03</span> 图片和文字存在哪里？</summary><p>未保存的编辑只在当前页面。点「存草稿」后，输入和照片会留在这个浏览器里。可以在「我的贺卡」中删除。换设备或清除浏览器数据前，记得先下载作品。</p></details>
+    <details><summary><span>04</span> 怎样把它交到朋友手里？</summary><p>可以下载一张长图，或分别保存封面和内页。也可以把 A4 打印稿横向印在纸上，沿虚线裁开，放进信封里。发送和邮寄由你来完成。</p></details>
+  </div>
+</section>
+</main>
+<footer class="wrap"><span class="signature">With love, Joyce</span><small>BETWEEN US &nbsp; / &nbsp; 贺卡工作室</small><a href="#top">回到信封 ↑</a></footer>
+<script>
+'use strict'
+const $ = id => document.getElementById(id)
+if (/^https?:$/.test(location.protocol) && location.pathname === '/intro/index.html') $('launch').hidden = false
+const card=$('card'), turn=$('turn'), letters=document.querySelectorAll('.letters button')
+const stories=[
+  ['小满','下楼，馄饨。','每到期末，小满只要发来这四个字，两个人就知道去哪儿了。毕业后的这个新年，阿宁想换自己先开口。','front.webp','inside.webp','A winter invitation','毕业后，最想收到的还是你那句“下楼，馄饨”。以前总是你喊我。今年换我来问，等下雪了，要不要一起下楼吃碗馄饨？新年快乐，下一碗我请。'],
+  ['爸爸','爸，老地方见。','每次回家，阿宁都说不用来接。可每次走出车站，第一个看见的人，还是爸爸。','train-front.webp','train-inside.webp','On the way home','每次都说不用来接，出站的时候，还是一眼就能看见你。今年不说那句话了。爸，老地方见！'],
+  ['小舟','一起倒数吧。','这一年的最后十秒，两个人隔着电话一起倒数。写给小舟的卡上，阿宁画了一场两个人并肩看的烟火。','midnight-front.webp','midnight-inside.webp','The last ten seconds','今年最后十秒，我们在电话两头一起倒数。明年，想和你站在同一片烟花下面。新年快乐！']
+]
+let current=0
+function setOpen(open) {
+  const item=stories[current]
+  card.classList.toggle('open',open)
+  for (const el of [turn,card]) el.setAttribute('aria-pressed',String(open))
+  turn.querySelector('span').textContent=open?'合上这张卡':'拆开这张卡'
+  card.setAttribute('aria-label',open?'给'+item[0]+'。'+item[6]+' 阿宁。点击合上贺卡。':'读给'+item[0]+'的信')
+  $('side').textContent=open?'To '+['Xiaoman','Dad','Xiaozhou'][current]+'   /   From A-Ning':item[5]
+}
+function chooseLetter(i) {
+  current=i
+  const item=stories[i]
+  $('title').textContent=item[1]
+  $('num').textContent='0'+(i+1)+'  OF  03'
+  $('lead').textContent=item[2]
+  $('face').src=item[3]
+  $('note').src=item[4]
+  $('note').alt=item[6]
+  $('face').alt=item[1]
+  card.classList.toggle('train',i===1)
+  letters.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)))
+  setOpen(false)
+}
+letters.forEach((b,i)=>b.onclick=()=>chooseLetter(i))
+card.onclick=turn.onclick=()=>{
+  setOpen(!card.classList.contains('open'))
+  const box=card.getBoundingClientRect()
+  if (box.bottom>innerHeight || box.top<0) card.scrollIntoView({block:'center'})
+}
+chooseLetter(0)
+const lake = '../proofs/lake.webp'
+const art = [
+  ['珐琅','流金珐琅徽章','Enamel','细金线围出太阳、小屋和树的轮廓，像一枚从旅行带回来的小徽章。','../proofs/1.webp'],
+  ['微缩','等距纸上微缩模型','Miniature','把山坡和湖面一起托在方形纸台上，从斜上方看这间小屋。','../proofs/2.webp'],
+  ['水彩','诗意水彩明信片','Watercolor','用浅色湿笔把天空晕进纸纹，留下清晰的屋顶和水边的倒影。','../proofs/3.webp'],
+  ['抽象','极简抽象杂志页','Abstraction','红、黄、绿和蓝切成几块，远山和近树只留下轮廓。','../proofs/4.webp'],
+  ['线框','数字线框地景','Wireframe','深蓝夜色里，浅青线条勾出山脊、屋檐和水面的波纹。','../proofs/5.webp'],
+  ['剪纸','层叠剪纸海报','Paper cut','从天空到松林，一层层剪出暖色卡纸，让纸边的阴影分开远近。','../proofs/6.webp'],
+  ['光影','印象派光色拖影','Afterglow','留住窗边的光，让晚霞和树影顺着风向斜斜地拖出去。','../proofs/7.webp'],
+  ['绘本','复古稚拙绘本','Storybook','用平涂的松树和小小的云朵，讲一个湖边的晚安故事。','../proofs/8.webp'],
+  ['解构','破碎解构摄影','Fragments','把倒影和山色切成错落的片段，仍能一眼认出红色的屋顶。','../proofs/9.webp'],
+  ['丙烯','留白丙烯书页','Acrylic','干刷露出暖白的纸纤维，几块浓重的颜色留下小屋的模样。','../proofs/10.webp']
+]
+const tabs = document.querySelectorAll('[data-group]')
+const chosen = [2,5]
+let group = 0, original = false
+function panel(parent, src, dual, alt) {
+  parent.replaceChildren()
+  parent.classList.toggle('dual',dual)
+  for (const url of dual ? [lake,src] : [src]) {
+    const image = new Image()
+    image.alt = alt && dual && url === lake ? '湖畔小屋原照' : alt
+    image.src = url
+    parent.append(image)
+  }
+}
+function show() {
+  const n = chosen[group], item = art[n]
+  $('pick').textContent = '用'+item[0]+'写一张 ↘'
+  $('ratio').textContent = group ? '3 ∶ 4' : '5 ∶ 7'
+  $('name').textContent = original ? '湖畔小屋原照' : item[1]
+  $('desc').textContent = original ? '十张样稿都取自这幅风景。点「回到画稿」继续看画。' : item[3]
+  $('original').textContent = original ? '回到画稿' : '对照原照'
+  $('original').setAttribute('aria-pressed',String(original))
+  $('proofName').textContent = original ? 'Original   /   The lakeside cabin' : String(n+1).padStart(2,'0')+'   /   '+item[2]
+  panel($('proof'), original ? lake : item[4], Boolean(group && !original), $('name').textContent)
+  $('proof').classList.toggle('landscape',original)
+  for(const button of $('tiles').children) button.setAttribute('aria-pressed',String(!original && Number(button.value)===n))
+}
+function setGroup(id) {
+  group = id
+  original = false
+  tabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',String(i===group)))
+  $('tiles').replaceChildren()
+  for(let n = id*5; n < id*5+5; n++) {
+    const button = document.createElement('button')
+    const mini = document.createElement('span')
+    mini.className = 'mini'
+    panel(mini,art[n][4],Boolean(id),'')
+    button.value = String(n)
+    button.append(mini,art[n][0])
+    button.onclick = () => { original = false; chosen[group] = n; show() }
+    $('tiles').append(button)
+  }
+  show()
+}
+tabs.forEach((tab,i)=>tab.onclick=()=>setGroup(i))
+$('original').onclick=()=>{ original = !original; show() }
+setGroup(0)
+const canvas=$('preview'), g=canvas.getContext('2d'), choose=$('design'), save=$('download')
+const input=$('line'), signer=$('by'), recipient=$('to'), msg=$('message')
+art.forEach((a,i)=>{
+  const option=document.createElement('option')
+  option.value=String(i+3)
+  option.textContent='小屋 · '+a[1]
+  $('options').append(option)
+})
+const fonts='"Songti SC","Noto Serif CJK SC","SimSun",serif'
+let imageSerial=0, pics=null, ready=false
+function stampImage(pic,x,y,w,h) {
+  const scale=Math.max(w/pic.naturalWidth,h/pic.naturalHeight)
+  const a=w/scale,b=h/scale
+  g.drawImage(pic,(pic.naturalWidth-a)/2,(pic.naturalHeight-b)/2,a,b,x,y,w,h)
+}
+function breakLines(body,size) {
+  g.font=size+'px '+fonts
+  const lines=[]
+  for(const paragraph of body.split('\n')) {
+    let line=''
+    const clusters=typeof Intl.Segmenter==='function'
+      ? Array.from(new Intl.Segmenter('zh',{granularity:'grapheme'}).segment(paragraph),v=>v.segment)
+      : Array.from(paragraph)
+    for(const c of clusters) {
+      if(line && g.measureText(line+c).width>760) {
+        if (/^[，。！？、；.,!?”’」】]$/u.test(c) && Array.from(line).length>1) {
+          const before=Array.from(line), last=before.pop()
+          lines.push(before.join(''));line=last
+        } else {lines.push(line);line=''}
+      }
+      line+=c
+    }
+    lines.push(line)
+  }
+  return lines
+}
+function preview() {
+  save.disabled=true
+  ready=false
+  $('count').textContent=input.value.length+' / 72'
+  if(!pics) return
+  g.fillStyle='#fffaf0'; g.fillRect(0,0,1800,1200)
+  g.strokeStyle='#dccab0';g.lineWidth=2;g.strokeRect(24,24,1752,1152)
+  const split=pics.length===2,w=780,h=split?1040:1092,y=(1200-h)/2
+  pics.forEach((pic,i)=>stampImage(pic,58,y+(split?520*i:0),w,h/pics.length))
+  g.fillStyle='#d5bb92'; g.fillRect(891,95,2,1010)
+  g.fillStyle='#aa392c';g.textAlign='left';g.font='40px Book, Georgia, serif'
+  g.fillText('Between Us',958,145)
+  g.textAlign='right';g.font='42px Hand, cursive';g.fillText('for you',1709,145)
+  g.fillRect(960,193,747,1.5)
+  g.textAlign='left';g.font='48px '+fonts;g.fillStyle='#173e35'
+  g.fillText(recipient.value.trim()||'致你',958,318,746)
+  const body=input.value.trim(), maxBody=body||'下一场雪，一起下楼吃碗馄饨吧。'
+  let size=52,lines
+  for(;;){
+    lines=breakLines(maxBody,size)
+    if(lines.length*size*1.65<=560 || size<=36)break
+    size-=2
+  }
+  const over=lines.length*size*1.65>560
+  const rows=over?['请减少换行，让文字留在这一页。']:lines
+  g.fillStyle=body?'#273d35':'#788579'
+  rows.forEach((s,i)=>g.fillText(s,957,448+i*size*1.65,757))
+  g.font='46px '+fonts;g.textAlign='right';g.fillStyle='#a13428'
+  if(signer.value.trim())g.fillText(signer.value.trim(),1708,1070,747)
+  canvas.setAttribute('aria-label','明信片预览。'+(recipient.value.trim()||'致你')+'。'+rows.join('')+' '+signer.value.trim())
+  ready=Boolean(body)&&!over
+  save.disabled=!ready
+  msg.textContent=over?'换行有点多，请合并几行再下载。':body?'1800 × 1200 像素 · 仅在本机制作':'写下祝福后，即可保存为 PNG 图片。'
+}
+function loadArt() {
+  const ticket=++imageSerial, id=Number(choose.value)
+  pics=null;save.disabled=true;ready=false
+  msg.textContent='正在准备纸张…'
+  const files=id<3?[letters[id].querySelector('img').src]:id<8?[art[id-3][4]]:[lake,art[id-3][4]]
+  Promise.all(files.map(src=>new Promise((resolve,reject)=>{
+    const img=new Image()
+    img.onload=()=>resolve(img)
+    img.onerror=reject
+    img.src=src
+  }))).then(images=>{
+    if(ticket!==imageSerial)return
+    pics=images
+    preview()
+  }).catch(()=>{if(ticket===imageSerial)msg.textContent='未能打开这张图。请换一款封面，或确认素材目录完整。'})
+}
+for(const el of [input,signer,recipient])el.addEventListener('input',preview)
+choose.onchange=loadArt
+$('pick').onclick=()=>{choose.value=String(chosen[group]+3);loadArt()}
+$('reply').onclick=()=>{choose.value=String(current);loadArt()}
+save.onclick=()=>{
+  if(!ready)return
+  try {
+    const link=document.createElement('a')
+    link.href=canvas.toDataURL('image/png')
+    link.download='Between-Us-postcard.png'
+    document.body.append(link);link.click();link.remove()
+    msg.textContent='已发起下载。请在浏览器下载列表中查看。'
+  } catch {
+    msg.textContent='浏览器限制了本地图片导出。请用独立版介绍页，或在工作室的 /intro/index.html 打开此页。'
+  }
+}
+loadArt()
+if(document.fonts)document.fonts.ready.then(()=>{if(pics)preview()})
+
+</script>
+</body>
+</html>
