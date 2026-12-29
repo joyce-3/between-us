@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="./README.md">简体中文</a> &nbsp; · &nbsp; <b>English</b>
+  <a href="./README.md">简体中文</a> &nbsp; · &nbsp; <b>English</b> &nbsp; · &nbsp; <a href="https://github.com/joyce-3/between-us/raw/refs/heads/main/docs/Between-Us.html"><b>↓ Download the interactive demo</b></a>
 </p>
 <p align="center">
   <a href="#story">Three winter letters</a> &nbsp; / &nbsp;
@@ -73,7 +73,7 @@ For Xiaoman, the answer is two words. Every exam season at university, she used 
 
 Between Us is a **Chinese-language greeting card studio**. Start with a memory, a photo, or a letter you’ve already written. Make a cover, edit the note inside, add a sketch, then send an image or print it on paper.
 
-**[Try the interactive introduction](#start)** to open the three cards, change the artwork and write a postcard of your own.
+**[Open the standalone demo](./docs/Between-Us.html)** and select “Download raw file” on GitHub. Open it in a browser to read all three letters, change the artwork and write a postcard of your own.
 
 The whole process runs in your browser. No account or API key is needed. Editing, previewing, saving and exporting make **zero model calls**.
 
@@ -106,7 +106,7 @@ npm run dev
 
 Open the [full studio](http://localhost:3000/) or start with the [interactive introduction](http://localhost:3000/intro/index.html). Read the three letters, choose artwork, write a short note of up to 72 characters and download an 1800 × 1200 postcard. The trial editor keeps text on the page only. Refreshing clears it.
 
-**Take it offline.** Run `npm run intro` and open `dist/Between-Us.html` in your browser. This command only needs Node.js and bundles images and fonts into a single file. Some browsers restrict image exports when you open the [source page](./public/intro/index.html) directly from disk. Expand the sample card in this README on GitHub, or use the bundled file or local server for the full experience.
+**Take it offline.** Open `docs/Between-Us.html` from the extracted project. No installation is needed. After changing the [source page](./public/intro/index.html), run `npm run intro` to refresh the self-contained demo at the same path. Some browsers restrict image exports when you open the unbundled source page directly from disk.
 
 ### Try it without uploading a photo
 

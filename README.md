@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <b>简体中文</b> &nbsp; · &nbsp; <a href="./README.en.md">English</a>
+  <a href="https://github.com/joyce-3/between-us/raw/refs/heads/main/docs/Between-Us.html"><b>↓ 下载互动展示页</b></a> &nbsp; · &nbsp; <b>简体中文</b> &nbsp; · &nbsp; <a href="./README.en.md">English</a>
 </p>
 <p align="center">
   <a href="#story">三封冬日来信</a> &nbsp; / &nbsp;
@@ -59,7 +59,7 @@
 
 Between Us 是一个中文贺卡编辑器。可以从一句口头禅、一张照片或一封写好的信开始。选封面、写内页、画几笔，再把它存成一张长图，或者印在纸上。
 
-**[打开互动展示页的两种方式](#start)**　翻开三张样卡，换一款画风，给你想到的那个人写一张明信片。
+**打开 [独立展示页](./docs/Between-Us.html)**，选择「Download raw file」后用浏览器打开，就能翻卡、换画风，给你想到的那个人写一张明信片。
 
 **浏览器内就能完成整张卡。** 不用注册，不用配置 API 密钥。编辑、预览、存稿和导出都不会调用模型。
 
@@ -92,7 +92,7 @@ npm run dev
 
 打开 [贺卡工作室](http://localhost:3000/) 制作完整贺卡。想先拆一封信，可以打开 [互动展示页](http://localhost:3000/intro/index.html)，换一张封面，写下最多 72 字的短笺，存成 1800 × 1200 像素的明信片。试写区只使用当前页面的输入，刷新后会清空。
 
-**离线看展**　执行 `npm run intro`，用浏览器打开 `dist/Between-Us.html`。这条命令只需 Node.js，图片和字体都已嵌入单个文件。直接双击 [源页面](./public/intro/index.html) 时，部分浏览器会限制本地图片导出。GitHub 上的 README 可以直接展开样卡，完整互动请在浏览器打开独立文件或本地服务。
+**离线体验**　解压后，直接打开 `docs/Between-Us.html` 就能试写和下载，无需 npm。修改 [展示页源码](./public/intro/index.html) 后，运行 `npm run intro` 重新打包，生成的独立文件仍在该位置。浏览器直接打开源码时可能会限制图片导出。
 
 ### 第一次试做，不用上传照片
 
