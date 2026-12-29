@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/joyce-3/between-us/raw/refs/heads/main/docs/Between-Us.html"><b>↓ 下载互动展示页</b></a> &nbsp; · &nbsp; <b>简体中文</b> &nbsp; · &nbsp; <a href="./README.en.md">English</a>
+  <a href="https://github.com/joyce-3/between-us/archive/refs/heads/main.zip"><b>↓ 下载项目 ZIP（含互动展示页）</b></a> &nbsp; · &nbsp; <b>简体中文</b> &nbsp; · &nbsp; <a href="./README.en.md">English</a>
 </p>
 <p align="center">
   <a href="#story">三封冬日来信</a> &nbsp; / &nbsp;
@@ -11,6 +11,8 @@
   <a href="#start">本地运行</a> &nbsp; / &nbsp;
   <a href="#design">设计与实现</a>
 </p>
+
+<p align="center">解压后，用浏览器打开 <code>docs/Between-Us.html</code>，就能试写和下载明信片。</p>
 
 <a id="story"></a>
 
@@ -59,7 +61,7 @@
 
 Between Us 是一个中文贺卡编辑器。可以从一句口头禅、一张照片或一封写好的信开始。选封面、写内页、画几笔，再把它存成一张长图，或者印在纸上。
 
-**打开 [独立展示页](./docs/Between-Us.html)**，选择「Download raw file」后用浏览器打开，就能翻卡、换画风，给你想到的那个人写一张明信片。
+**[试做一张明信片](#start)**　翻开三张样卡，换一款画风，写给你想到的那个人。
 
 **浏览器内就能完成整张卡。** 不用注册，不用配置 API 密钥。编辑、预览、存稿和导出都不会调用模型。
 

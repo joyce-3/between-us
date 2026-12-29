@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="./README.md">简体中文</a> &nbsp; · &nbsp; <b>English</b> &nbsp; · &nbsp; <a href="https://github.com/joyce-3/between-us/raw/refs/heads/main/docs/Between-Us.html"><b>↓ Download the interactive demo</b></a>
+  <a href="./README.md">简体中文</a> &nbsp; · &nbsp; <b>English</b> &nbsp; · &nbsp; <a href="https://github.com/joyce-3/between-us/archive/refs/heads/main.zip"><b>↓ Download ZIP with interactive demo</b></a>
 </p>
 <p align="center">
   <a href="#story">Three winter letters</a> &nbsp; / &nbsp;
@@ -11,6 +11,8 @@
   <a href="#start">Run locally</a> &nbsp; / &nbsp;
   <a href="#design">How it works</a>
 </p>
+
+<p align="center">Unzip the project and open <code>docs/Between-Us.html</code> in a browser to write and download a postcard.</p>
 
 <a id="story"></a>
 
@@ -73,7 +75,7 @@ For Xiaoman, the answer is two words. Every exam season at university, she used 
 
 Between Us is a **Chinese-language greeting card studio**. Start with a memory, a photo, or a letter you’ve already written. Make a cover, edit the note inside, add a sketch, then send an image or print it on paper.
 
-**[Open the standalone demo](./docs/Between-Us.html)** and select “Download raw file” on GitHub. Open it in a browser to read all three letters, change the artwork and write a postcard of your own.
+**[Try the postcard desk](#start)** to read all three letters, change the artwork and write a postcard of your own.
 
 The whole process runs in your browser. No account or API key is needed. Editing, previewing, saving and exporting make **zero model calls**.
 
